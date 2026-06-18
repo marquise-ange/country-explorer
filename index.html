@@ -3,18 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Country Explorer</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Movie Search - Find Movies Instantly</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header>
-        <h1>World Explorer</h1>
-        <input type="text" id="search" placeholder="Search for a country...">
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1>🎬 Movie Search</h1>
+            <p class="tagline">Discover movies instantly</p>
+        </div>
     </header>
 
-    <main id="status-area"></main>
-    <main id="country-grid" class="grid"></main>
+    <!-- Search Section -->
+    <main class="container">
+        <section class="search-section">
+            <form id="searchForm" class="search-form" role="search">
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="search-input"
+                    placeholder="Search by movie title..."
+                    aria-label="Search movies"
+                    required
+                >
+                <button type="submit" class="search-btn" aria-label="Search">
+                    Search
+                </button>
+            </form>
+            <p class="search-hint">Try: "Inception", "The Matrix", "Titanic"</p>
+        </section>
 
+        <!-- Loading State -->
+        <div id="loadingState" class="state-message loading-state hidden">
+            <div class="spinner"></div>
+            <p>Searching for movies...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="errorState" class="state-message error-state hidden">
+            <p id="errorMessage"></p>
+            <button id="retryBtn" class="retry-btn">Try Again</button>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="state-message empty-state hidden">
+            <p id="emptyMessage">No movies found. Try a different search!</p>
+        </div>
+
+        <!-- Movie Grid (Results) -->
+        <section id="movieGrid" class="movie-grid" aria-label="Movie results">
+            <!-- Populated by JavaScript -->
+        </section>
+    </main>
+
+    <!-- Detail Modal -->
+    <dialog id="detailModal" class="detail-modal" aria-label="Movie details">
+        <div class="modal-content">
+            <button id="closeModalBtn" class="close-btn" aria-label="Close">✕</button>
+            <div id="detailContent" class="detail-content">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Scripts -->
     <script type="module" src="js/main.js"></script>
 </body>
 </html>
